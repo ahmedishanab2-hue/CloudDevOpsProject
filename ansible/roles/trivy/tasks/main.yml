@@ -9,6 +9,7 @@
     url: "{{ trivy_key_url }}"
     dest: "{{ trivy_key_path }}"
     mode: "0644"
+    force: true
 
 - name: Add Trivy APT repository
   ansible.builtin.apt_repository:

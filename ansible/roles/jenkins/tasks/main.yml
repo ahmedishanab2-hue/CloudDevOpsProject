@@ -9,6 +9,7 @@
     url: "{{ jenkins_key_url }}"
     dest: "{{ jenkins_key_path }}"
     mode: "0644"
+    force: true
 
 - name: Add Jenkins APT repository
   ansible.builtin.apt_repository:

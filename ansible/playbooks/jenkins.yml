@@ -10,14 +10,31 @@
     - trivy
 
   post_tasks:
-    - name: Gather service facts
-      ansible.builtin.service_facts:
+    - name: Wait for Jenkins port
+      ansible.builtin.wait_for:
+        host: 127.0.0.1
+        port: "{{ jenkins_port }}"
+        delay: 5
+        timeout: 300
+
+    - name: Wait for Jenkins service to be active
+      ansible.builtin.command: systemctl is-active jenkins
+      register: jenkins_service_active
+      until: jenkins_service_active.stdout == "active"
+      retries: 30
+      delay: 5
+      changed_when: false
+
+    - name: Check Jenkins service is enabled
+      ansible.builtin.command: systemctl is-enabled jenkins
+      register: jenkins_service_enabled
+      changed_when: false
 
     - name: Assert Jenkins is running
       ansible.builtin.assert:
         that:
-          - services["jenkins.service"].state == "started"
-          - services["jenkins.service"].status == "enabled"
+          - jenkins_service_active.stdout == "active"
+          - jenkins_service_enabled.stdout == "enabled"
         fail_msg: "Jenkins service is not running and enabled"
 
     - name: Collect installed tool versions
