@@ -1,0 +1,23 @@
+aws_region  = "us-east-1"
+environment = "dev"
+
+vpc_cidr             = "10.0.0.0/16"
+public_subnet_cidrs  = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs = ["10.0.11.0/24", "10.0.12.0/24"]
+
+enable_nat_gateway = true
+
+jenkins_instance_type           = "t3.medium"
+jenkins_key_pair_name           = "ivolve-jenkins"
+jenkins_allowed_ssh_cidr_blocks = ["192.0.2.0/32"]
+jenkins_allowed_ui_cidr_blocks  = ["192.0.2.0/32"]
+
+kubernetes_version   = "1.30"
+eks_desired_size     = 2
+eks_min_size         = 2
+eks_max_size         = 4
+eks_node_instance_types = ["t3.medium"]
+
+ecr_repository_name      = "cloud-devops-app"
+ecr_image_tag_mutability = "MUTABLE"
+ecr_scan_on_push         = true
