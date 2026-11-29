@@ -1,0 +1,6 @@
+@Library('cloud-devops-shared') _
+
+ivolvePipeline(
+    service: 'frontend',
+    deploymentFile: 'k8s/frontend-deployment.yaml'
+)

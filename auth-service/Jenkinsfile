@@ -1,0 +1,6 @@
+@Library('cloud-devops-shared') _
+
+ivolvePipeline(
+    service: 'auth-service',
+    deploymentFile: 'k8s/auth-deployment.yaml'
+)

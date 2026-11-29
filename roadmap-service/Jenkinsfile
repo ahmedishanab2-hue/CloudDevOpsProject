@@ -1,0 +1,6 @@
+@Library('cloud-devops-shared') _
+
+ivolvePipeline(
+    service: 'roadmap-service',
+    deploymentFile: 'k8s/roadmap-deployment.yaml'
+)
