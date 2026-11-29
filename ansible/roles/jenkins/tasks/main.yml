@@ -1,0 +1,37 @@
+- name: Create APT keyring directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
+
+- name: Download Jenkins APT key
+  ansible.builtin.get_url:
+    url: "{{ jenkins_key_url }}"
+    dest: "{{ jenkins_key_path }}"
+    mode: "0644"
+
+- name: Add Jenkins APT repository
+  ansible.builtin.apt_repository:
+    repo: "{{ jenkins_repo_line }}"
+    filename: jenkins
+    state: present
+  notify: Restart Jenkins
+
+- name: Install Jenkins
+  ansible.builtin.apt:
+    name: jenkins
+    state: present
+    update_cache: true
+
+- name: Enable and start Jenkins
+  ansible.builtin.service:
+    name: "{{ jenkins_service }}"
+    enabled: true
+    state: started
+
+- name: Wait for Jenkins port
+  ansible.builtin.wait_for:
+    host: 127.0.0.1
+    port: "{{ jenkins_port }}"
+    delay: 10
+    timeout: 300

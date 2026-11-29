@@ -1,0 +1,33 @@
+- name: Configure Jenkins EC2 instance
+  hosts: tag_Role_jenkins
+  become: true
+  gather_facts: true
+
+  roles:
+    - java
+    - jenkins
+    - docker
+    - trivy
+
+  post_tasks:
+    - name: Gather service facts
+      ansible.builtin.service_facts:
+
+    - name: Assert Jenkins is running
+      ansible.builtin.assert:
+        that:
+          - services["jenkins.service"].state == "started"
+          - services["jenkins.service"].status == "enabled"
+        fail_msg: "Jenkins service is not running and enabled"
+
+    - name: Collect installed tool versions
+      ansible.builtin.shell: |
+        echo "java: $(java -version 2>&1 | head -n 1)"
+        echo "docker: $(docker --version)"
+        echo "trivy: $(trivy --version)"
+      changed_when: false
+      register: installed_tool_versions
+
+    - name: Show installed tool versions
+      ansible.builtin.debug:
+        var: installed_tool_versions.stdout_lines

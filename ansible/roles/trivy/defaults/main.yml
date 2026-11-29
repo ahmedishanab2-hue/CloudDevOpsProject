@@ -1,0 +1,3 @@
+trivy_key_url: https://aquasecurity.github.io/trivy-repo/deb/public.key
+trivy_key_path: /etc/apt/keyrings/trivy.asc
+trivy_repo_line: "deb [signed-by=/etc/apt/keyrings/trivy.asc] https://aquasecurity.github.io/trivy-repo/deb generic main"

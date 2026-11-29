@@ -1,0 +1,23 @@
+- name: Create APT keyring directory
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: "0755"
+
+- name: Download Trivy APT key
+  ansible.builtin.get_url:
+    url: "{{ trivy_key_url }}"
+    dest: "{{ trivy_key_path }}"
+    mode: "0644"
+
+- name: Add Trivy APT repository
+  ansible.builtin.apt_repository:
+    repo: "{{ trivy_repo_line }}"
+    filename: trivy
+    state: present
+
+- name: Install Trivy
+  ansible.builtin.apt:
+    name: trivy
+    state: present
+    update_cache: true
