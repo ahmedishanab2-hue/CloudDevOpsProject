@@ -12,7 +12,7 @@ jenkins_key_pair_name           = "ivolve-jenkins"
 jenkins_allowed_ssh_cidr_blocks = ["192.0.2.0/32"]
 jenkins_allowed_ui_cidr_blocks  = ["192.0.2.0/32"]
 
-kubernetes_version   = "1.30"
+kubernetes_version   = "1.37"
 eks_desired_size     = 2
 eks_min_size         = 2
 eks_max_size         = 4

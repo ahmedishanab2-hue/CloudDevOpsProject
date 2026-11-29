@@ -21,7 +21,7 @@ output "cluster_certificate_authority_data" {
 
 output "cluster_security_group_id" {
   description = "ID of the security group created for the EKS control plane."
-  value       = one(aws_eks_cluster.this.vpc_config[0].security_group_ids)
+  value       = aws_eks_cluster.this.vpc_config[0].cluster_security_group_id
 }
 
 output "cluster_iam_role_arn" {
