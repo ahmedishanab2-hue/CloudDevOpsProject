@@ -48,6 +48,12 @@ spec:
                 secretKeyRef:
                   name: ivolve-secret
                   key: mysql-password
+          startupProbe:
+            httpGet:
+              path: /health
+              port: http
+            failureThreshold: 30
+            periodSeconds: 5
           readinessProbe:
             httpGet:
               path: /health
