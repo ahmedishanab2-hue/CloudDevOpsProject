@@ -26,10 +26,6 @@ body {
   min-height: 100vh;
 }
 
-/* =========================
-   Authentication
-   ========================= */
-
 .auth-page {
   min-height: 100vh;
   display: flex;
@@ -171,10 +167,6 @@ a:hover {
   border-radius: 8px;
 }
 
-/* =========================
-   Main Navigation
-   ========================= */
-
 nav {
   display: flex;
   justify-content: space-between;
@@ -237,10 +229,6 @@ nav form {
 .small-button:hover {
   background: #374151;
 }
-
-/* =========================
-   Roadmap
-   ========================= */
 
 .container {
   width: 90%;
@@ -322,10 +310,6 @@ nav form {
   line-height: 1.5;
 }
 
-/* =========================
-   Error Page
-   ========================= */
-
 .card {
   width: 460px;
   max-width: 92%;
@@ -340,10 +324,6 @@ nav form {
 .card h1 {
   margin-top: 0;
 }
-
-/* =========================
-   Responsive
-   ========================= */
 
 @media (max-width: 1000px) {
   .grid {
