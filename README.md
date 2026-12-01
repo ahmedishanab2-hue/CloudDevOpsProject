@@ -86,10 +86,3 @@ Node.js, Express, Python Flask, Java Spring Boot, MySQL, Docker, Terraform, Ansi
 | Auth | 5000 |
 | Roadmap | 8080 |
 | MySQL | 3306 |
-
-## Troubleshooting
-
-- **ArgoCD out of sync?** Check `argocd app get ivolve`
-- **ImagePullBackOff?** Make sure the image exists in ECR
-- **MySQL pod pending?** EBS CSI driver needs to be installed
-- **No ALB?** AWS Load Balancer Controller needs to be running and subnets tagged properly
