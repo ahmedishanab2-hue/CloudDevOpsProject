@@ -169,6 +169,28 @@ resource "aws_network_acl_rule" "ephemeral" {
   to_port        = 65535
 }
 
+resource "aws_network_acl_rule" "dns_udp" {
+  network_acl_id = aws_network_acl.main.id
+  rule_number    = 140
+  protocol       = "17"
+  rule_action    = "allow"
+  egress         = false
+  cidr_block     = var.vpc_cidr
+  from_port      = 53
+  to_port        = 53
+}
+
+resource "aws_network_acl_rule" "dns_tcp" {
+  network_acl_id = aws_network_acl.main.id
+  rule_number    = 150
+  protocol       = "6"
+  rule_action    = "allow"
+  egress         = false
+  cidr_block     = var.vpc_cidr
+  from_port      = 53
+  to_port        = 53
+}
+
 resource "aws_network_acl_rule" "all_outbound" {
   network_acl_id = aws_network_acl.main.id
   rule_number    = 100

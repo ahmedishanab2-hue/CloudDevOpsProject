@@ -64,6 +64,21 @@ output "eks_node_group_id" {
   value       = module.eks.node_group_id
 }
 
+output "eks_node_iam_role_arn" {
+  description = "ARN of the IAM role used by the EKS worker nodes."
+  value       = module.eks.node_iam_role_arn
+}
+
+output "eks_oidc_issuer" {
+  description = "OIDC issuer URL used to configure IRSA for cluster add-ons."
+  value       = module.eks.oidc_issuer
+}
+
+output "eks_ebs_csi_driver_addon_id" {
+  description = "ID of the EBS CSI driver EKS add-on."
+  value       = module.eks.ebs_csi_driver_addon_id
+}
+
 output "ecr_repository_url" {
   description = "URL of the ECR repository."
   value       = module.ecr.repository_url

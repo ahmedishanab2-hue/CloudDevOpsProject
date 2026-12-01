@@ -43,3 +43,13 @@ output "node_iam_role_arn" {
   description = "ARN of the IAM role used by the worker nodes."
   value       = aws_iam_role.node.arn
 }
+
+output "oidc_issuer" {
+  description = "OIDC issuer URL used to configure IRSA for cluster add-ons."
+  value       = aws_eks_cluster.this.identity[0].oidc[0].issuer
+}
+
+output "ebs_csi_driver_addon_id" {
+  description = "ID of the EBS CSI driver EKS add-on."
+  value       = try(aws_eks_addon.ebs_csi_driver[0].id, null)
+}

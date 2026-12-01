@@ -34,16 +34,17 @@ def call(Map config = [:]) {
                     passwordVariable: 'AWS_SECRET_ACCESS_KEY'
                 )
             ]) {
-                String registry = sh(
+                String repositoryUri = sh(
                     script: "aws ecr describe-repositories --repository-names ${ecrRepository} --region ${awsRegion} --query 'repositories[0].repositoryUri' --output text",
                     returnStdout: true
                 ).trim()
-                remoteImage = "${registry}/${ecrRepository}:${service}-${tag}"
+                String registryHost = repositoryUri.tokenize('/')[0]
+                remoteImage = "${repositoryUri}:${service}-${tag}"
 
                 sh """
                     set +x
                     export AWS_DEFAULT_REGION=${awsRegion}
-                    aws ecr get-login-password --region ${awsRegion} | docker login --username AWS --password-stdin ${registry}
+                    aws ecr get-login-password --region ${awsRegion} | docker login --username AWS --password-stdin ${registryHost}
                     docker tag ${localImage} ${remoteImage}
                     docker push ${remoteImage}
                 """
@@ -70,8 +71,8 @@ def call(Map config = [:]) {
             ]) {
                 sh """
                     set +x
-                    git remote set-url origin "https://x-access-token:\${GITHUB_TOKEN}@github.com/${manifestRepository}.git"
-                    git push origin HEAD:${manifestBranch}
+                    git remote set-url origin "https://github.com/${manifestRepository}.git"
+                    git -c http.extraHeader="AUTHORIZATION: bearer \${GITHUB_TOKEN}" push origin HEAD:${manifestBranch}
                 """
             }
         }

@@ -1,0 +1,6 @@
+- name: Install AWS CLI
+  ansible.builtin.apt:
+    name: "{{ awscli_package }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600

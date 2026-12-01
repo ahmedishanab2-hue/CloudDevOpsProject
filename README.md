@@ -116,7 +116,7 @@ EKS namespace ivolve
 │   │   └── group_vars/all.yml
 │   ├── playbooks/jenkins.yml
 │   ├── requirements.yml
-│   └── roles/                        java, jenkins, docker, trivy
+│   └── roles/                        java, jenkins, docker, trivy, awscli
 ├── auth-service/
 │   ├── Dockerfile
 │   ├── Jenkinsfile
@@ -217,10 +217,13 @@ AWS / cluster:
 * AWS account with permissions for VPC, EC2, IAM, EKS, ECR, S3 and DynamoDB
 * Terraform >= 1.5.0, AWS CLI, `kubectl`, Helm
 * An EC2 key pair in the target region for the Jenkins server
-* `ansible` with the `amazon.aws` collection
+* `ansible` with the `amazon.aws` collection `>=11.2.0` (required for tag-based dynamic inventory keys)
 * GitHub credentials for Jenkins (push access to this repository)
 
 ### 4.2 Run locally with Docker Compose
+
+The application source is vendored from `https://github.com/IbrahimAdel15/iVolveFinalProject.git` into
+`auth-service/`, `roadmap-service/` and `frontend/` so local builds do not depend on the upstream repository.
 
 ```bash
 git clone https://github.com/ahmedishanab2-hue/CloudDevOpsProject.git
@@ -299,8 +302,8 @@ export JENKINS_SSH_KEY=~/.ssh/ivolve-jenkins.pem
 ansible-playbook ansible/playbooks/jenkins.yml
 ```
 
-The playbook installs Java 21, Jenkins, Docker and Trivy, enables the Jenkins service and verifies them. Jenkins is
-then available on the instance's public IP on port 8080.
+The playbook installs Java 21, Jenkins, Docker, Trivy and AWS CLI, enables the Jenkins service and verifies them.
+Jenkins is then available on the instance's public IP on port 8080.
 
 ### 4.5 Configure Jenkins pipelines
 
@@ -318,13 +321,25 @@ Each run builds `./<service>`, scans the image with Trivy (`HIGH,CRITICAL`), pus
 
 ### 4.6 Prepare the EKS cluster
 
-Before the first sync, install:
+Terraform installs the **Amazon EBS CSI Driver** EKS add-on and attaches `AmazonEBSCSIDriverPolicy` to the managed node
+role, so `ivolve-storage` can provision gp3 volumes for the MySQL StatefulSet. It also tags public subnets with
+`kubernetes.io/role/elb=1` and private subnets with `kubernetes.io/role/internal-elb=1`. The node group has
+`AmazonEC2ContainerRegistryReadOnly`, so nodes can pull images from ECR in the same account.
 
-* the **AWS Load Balancer Controller** (handles `ingressClassName: alb`),
-* the **Amazon EBS CSI Driver** (handles `provisioner: ebs.csi.aws.com` in `k8s/storageclass.yaml`).
+Before the first sync, install the **AWS Load Balancer Controller** with IRSA to handle `ingressClassName: alb`. Create
+an IAM role that trusts the OIDC issuer from `terraform output -raw eks_oidc_issuer` and attach
+`arn:aws:iam::aws:policy/AmazonLoadBalancerControllerIAMPolicy`, then install the chart from the repository root:
 
-Tag the public subnets with `kubernetes.io/role/elb=1` so the internet-facing ALB can be created. The managed node group
-already has the `AmazonEC2ContainerRegistryReadOnly` policy, so nodes can pull images from ECR in the same account.
+```bash
+helm repo add eks https://aws.github.io/eks-charts
+helm repo update
+helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller \
+  --namespace kube-system \
+  --set clusterName="$(terraform -chdir=terraform output -raw eks_cluster_name)" \
+  --set serviceAccount.create=true \
+  --set serviceAccount.name=aws-load-balancer-controller \
+  --set 'serviceAccount.annotations.eks\.amazonaws\.com/role-arn=arn:aws:iam::<ACCOUNT_ID>:role/<ALB_CONTROLLER_ROLE>'
+```
 
 Point `kubectl` at the cluster:
 

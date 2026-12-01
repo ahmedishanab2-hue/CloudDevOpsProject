@@ -12,8 +12,9 @@ jenkins_key_pair_name           = "ivolve-jenkins"
 jenkins_allowed_ssh_cidr_blocks = ["192.0.2.0/32"]
 jenkins_allowed_ui_cidr_blocks  = ["192.0.2.0/32"]
 
-kubernetes_version   = "1.37"
-eks_desired_size     = 2
+kubernetes_version         = "1.37"
+eks_enable_ebs_csi_driver = true
+eks_desired_size           = 2
 eks_min_size         = 2
 eks_max_size         = 4
 eks_node_instance_types = ["t3.medium"]

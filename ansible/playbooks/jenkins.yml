@@ -8,8 +8,15 @@
     - jenkins
     - docker
     - trivy
+    - awscli
 
   post_tasks:
+    - name: Restart Jenkins to apply Docker group membership
+      ansible.builtin.service:
+        name: "{{ jenkins_service }}"
+        state: restarted
+      when: "'jenkins' in docker_users"
+
     - name: Wait for Jenkins port
       ansible.builtin.wait_for:
         host: 127.0.0.1
@@ -42,6 +49,7 @@
         echo "java: $(java -version 2>&1 | head -n 1)"
         echo "docker: $(docker --version)"
         echo "trivy: $(trivy --version)"
+        echo "aws: $(aws --version)"
       changed_when: false
       register: installed_tool_versions
 

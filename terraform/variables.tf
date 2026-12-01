@@ -76,6 +76,12 @@ variable "kubernetes_version" {
   default     = "1.37"
 }
 
+variable "eks_enable_ebs_csi_driver" {
+  description = "Whether to install the EKS add-on required by the gp3 StorageClass."
+  type        = bool
+  default     = true
+}
+
 variable "eks_node_instance_types" {
   description = "Instance types used by the EKS worker nodes."
   type        = list(string)

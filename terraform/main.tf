@@ -55,6 +55,7 @@ module "eks" {
   kubernetes_version           = var.kubernetes_version
   endpoint_public_access       = var.eks_endpoint_public_access
   endpoint_public_access_cidrs = var.eks_endpoint_public_access_cidrs
+  enable_ebs_csi_driver        = var.eks_enable_ebs_csi_driver
   node_instance_types          = var.eks_node_instance_types
   min_size                     = var.eks_min_size
   max_size                     = var.eks_max_size

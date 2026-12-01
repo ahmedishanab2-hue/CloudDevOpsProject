@@ -37,6 +37,12 @@ variable "endpoint_public_access_cidrs" {
   default     = ["0.0.0.0/0"]
 }
 
+variable "enable_ebs_csi_driver" {
+  description = "Whether to install the EKS add-on required by the gp3 StorageClass."
+  type        = bool
+  default     = true
+}
+
 variable "node_instance_types" {
   description = "Instance types used by the managed worker nodes."
   type        = list(string)
